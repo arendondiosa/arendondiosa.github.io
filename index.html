@@ -79,14 +79,14 @@ h2{margin:0;font:800 clamp(44px,8vw,128px)/.86 var(--display);letter-spacing:-.0
 .hola{position:relative;z-index:3;margin:clamp(8px,3vh,40px) 0 0 max(5vw,18px);font:700 clamp(40px,6vw,92px)/1 var(--script);transform:rotate(-5deg);transform-origin:left;color:var(--accent-text)}
 .name{position:relative;z-index:1;margin:0;text-align:center;white-space:nowrap;font:800 clamp(52px,15vw,264px)/.86 var(--display);letter-spacing:.005em;text-transform:uppercase;margin-top:-.04em;color:#fff;-webkit-text-stroke:clamp(5px,1.1vw,16px) #221B33;paint-order:stroke fill;text-shadow:.045em .045em 0 #221B33}
 @supports not (-webkit-text-stroke:1px #000){.name{color:var(--ink);text-shadow:none}}
-.portrait{position:absolute;z-index:2;left:0;right:0;margin-inline:auto;bottom:clamp(40px,6vh,80px);width:clamp(220px,31vw,470px)}
+.portrait{position:absolute;z-index:2;left:0;right:0;margin-inline:auto;bottom:clamp(40px,6vh,80px);width:min(clamp(260px,40vw,600px),62svh)}
 .mag{transition:transform .6s ease-in-out;will-change:transform}
 .mag.on{transition:transform .3s ease-out}
-.portrait img{width:100%;height:auto;aspect-ratio:352/440;object-fit:contain;filter:drop-shadow(10px 10px 0 #221B33)}
+.portrait img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;filter:drop-shadow(10px 10px 0 #221B33)}
 .portrait .mag{cursor:pointer}
 .portrait img.pop{animation:pop .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes pop{0%{transform:scale(.82) rotate(-7deg)}60%{transform:scale(1.06) rotate(2deg)}100%{transform:none}}
-.mark .logo{width:auto;height:46px;aspect-ratio:352/440;object-fit:contain;flex:none;filter:none}
+.mark .logo{width:auto;height:50px;aspect-ratio:1/1;object-fit:contain;flex:none;filter:none}
 .stuck .mark .logo{height:38px;filter:none}
 .stk{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--raised);color:var(--ink);border:2px solid var(--line);box-shadow:var(--sh-sm);font:700 15px/1.1 var(--text);white-space:nowrap;transform:rotate(var(--r))}
 .stk b{font:700 1.4em/.6 var(--script);color:var(--accent-text)}
@@ -279,7 +279,7 @@ footer .up{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:
   .cta{padding:5px;font-size:0;gap:0}
   .stuck .bar{max-width:calc(100% - 56px)}
   .hero{padding-top:80px}
-  .portrait{width:min(54vw,230px);bottom:200px}
+  .portrait{width:min(86vw,340px,46svh);bottom:180px}
   .s1{top:34%;left:12px}
   .s2{top:auto;bottom:178px;right:12px}
   .hnd{top:auto;right:auto;left:12px;bottom:290px}
@@ -308,7 +308,6 @@ footer .up{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:
   .soc .ic{width:46px;height:46px}.soc .ic svg{width:21px;height:21px}
   .soc .ar{width:38px;height:38px}
   .reveal-txt{font-size:18px}
-  .portrait{width:min(62vw,260px)}
 }
 @media(prefers-reduced-motion:reduce){
   .hdr.open .links a{opacity:1!important}
@@ -361,7 +360,7 @@ footer .up{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:
 <section class="hero" id="inicio">
   <p class="hola e" style="--d:.05s">Hola, soy</p>
   <h1 class="name" aria-label="Alejandro">Alejandro</h1>
-  <div class="portrait e" style="--d:.55s"><div class="mag" id="mag"><img id="face" src="img/faces/presentacion.webp" alt="Retrato ilustrado de Alejandro E. Rendon" width="495" height="620"></div></div>
+  <div class="portrait e" style="--d:.55s"><div class="mag" id="mag"><img id="face" src="img/faces/presentacion.webp" alt="Retrato ilustrado de Alejandro E. Rendon" width="660" height="660"></div></div>
   <span class="stk s1 e" style="--d:.8s">Ingeniero de <b>software</b></span>
   <span class="stk s2 e" style="--d:.9s">Maestría en IA + HPC</span>
   <!-- RealAI (mostrar en beta): <span class="stk s3 e" style="--d:1s" data-iso="studio-sm">Fundador de RealAI Studio</span> -->
