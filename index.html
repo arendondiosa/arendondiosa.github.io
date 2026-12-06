@@ -4,17 +4,19 @@
 <script>document.documentElement.classList.add('js')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio rendon.co · prototipo</title>
-<meta name="description" content="Alejandro E. Rendon (@arendondiosa), ingeniero de software con maestría en IA + HPC, desde Colombia.">
+<title>Alejandro E. Rendon · Ingeniero de software e IA | rendon.co</title>
+<meta name="description" content="Alejandro E. Rendon (@arendondiosa), ingeniero de software con maestría en IA + HPC en Colombia. Creo herramientas de IA en español con RealAI: Studio, Lab, Octopus y Ads.">
 <meta name="theme-color" content="#FFE7A1">
 <link rel="canonical" href="https://rendon.co/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://rendon.co/"><meta property="og:locale" content="es_CO">
 <meta property="og:title" content="Alejandro E. Rendon · Ingeniero de software">
 <meta property="og:description" content="Ingeniero de software con maestría en IA + HPC. Herramientas de IA concretas, en español, desde Colombia. @arendondiosa">
-<meta name="twitter:card" content="summary"><meta name="twitter:site" content="@arendondiosa">
+<meta property="og:site_name" content="rendon.co">
+<meta property="og:image" content="https://rendon.co/img/avatar.webp"><meta property="og:image:width" content="660"><meta property="og:image:height" content="660"><meta property="og:image:alt" content="Retrato ilustrado de Alejandro E. Rendon">
+<meta name="twitter:card" content="summary"><meta name="twitter:site" content="@arendondiosa"><meta name="twitter:creator" content="@arendondiosa">
 <link rel="icon" type="image/webp" href="img/avatar.webp">
 <link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='58' height='58' rx='14' fill='%23221B33'/%3E%3Crect width='58' height='58' rx='14' fill='%23FFE7A1' stroke='%23221B33' stroke-width='3'/%3E%3Ctext x='29' y='45' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='38' fill='%23221B33'%3EA%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alejandro E. Rendon","url":"https://rendon.co/","jobTitle":"Ingeniero de software","alternateName":"arendondiosa","sameAs":["https://www.linkedin.com/in/arendondiosa/","https://github.com/arendondiosa","https://twitter.com/arendondiosa"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://rendon.co/#person","name":"Alejandro E. Rendon","url":"https://rendon.co/","image":"https://rendon.co/img/avatar.webp","jobTitle":"Ingeniero de software","description":"Ingeniero de software con maestría en IA + HPC. Crea herramientas de IA en español con RealAI.","address":{"@type":"PostalAddress","addressCountry":"CO"},"knowsAbout":["Inteligencia artificial","Computación de alto rendimiento","Desarrollo web","Python","Go","Rust","TypeScript","React","Next.js"],"alternateName":"arendondiosa","sameAs":["https://www.linkedin.com/in/arendondiosa/","https://github.com/arendondiosa","https://twitter.com/arendondiosa"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Caveat:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
@@ -217,6 +219,16 @@ html{scroll-padding-top:80px}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:3px;border-radius:3px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1)}
 .links a.on{opacity:1}.links a.on::after{transform:scaleX(1)}
 .rail-nav{display:none}
+@media(hover:none){
+  .soc a:active{transform:rotate(0deg) translate(-3px,-3px) scale(.98);color:#FBF8F3}
+  .soc a:active::before{transform:none}
+  .soc a:active .ar{transform:rotate(-45deg)}
+  .card:active{transform:scale(.97) rotate(-1deg)!important;transition-duration:.15s}
+  .tools li:active .lg{transform:rotate(0deg) translateY(-6px) scale(1.08)}
+  .path li:active{transform:rotate(0deg) scale(.98)}
+  .cta:active,.ring:active,.tbtn:active{transform:scale(.92)}
+  .portrait .mag:active{transform:scale(.94) rotate(-4deg)}
+}
 .lbtn{font:800 13px/1 var(--display);letter-spacing:.02em}
 :root[lang=en] .path li.now::after{content:"now"}
 
@@ -345,7 +357,7 @@ footer .up{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="hdr" id="hdr">
   <div class="bar">
-    <a class="mark" href="#inicio" aria-label="Alejandro E. Rendon, inicio"><img class="logo" src="img/avatar.webp" alt="" width="352" height="440"></a>
+    <a class="mark" href="#inicio" aria-label="Alejandro E. Rendon, inicio"><img class="logo" src="img/avatar.webp" alt="" width="660" height="660"></a>
     <nav class="links" id="nav" aria-label="Secciones">
       <a href="#sobre-mi">Sobre mí</a><!-- RealAI (mostrar en beta): <a href="#realai">RealAI Studio</a> --><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a>
     </nav>
@@ -450,7 +462,8 @@ footer .up{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:
 {
 const $=s=>document.querySelector(s);
 const EN={"Saltar al contenido": "Skip to content", "Sobre mí": "About", "Proyectos": "Projects", "Contacto": "Contact", "Hablemos": "Let’s talk", "Hola, soy": "Hi, I’m", "Ingeniero de": "Software", "software": "engineer", "Maestría en IA + HPC": "MSc in AI + HPC", "Hago que la IA sea útil de verdad: herramientas concretas, en español, desde Colombia.": "I make AI actually useful: practical tools, in Spanish, from Colombia.", "Escríbeme · hablemos ·": "Write me · let’s talk ·", "Sobre": "About", "mí": "me", "Ingeniería": "Engineering", "Ingeniero de Sistemas y Computación. Ahí aprendí a pensar en sistemas.": "Systems and Computer Engineer. That’s where I learned to think in systems.", "Maestría": "Master’s", "En Ing. de Sistemas y Computación, con enfoque en computación de alto rendimiento e IA.": "In Systems and Computer Engineering, focused on high-performance computing and AI.", "+4 años": "4+ years", "Escribiendo software que corre en producción, de placas ESP32 a APIs y apps web.": "Writing software that runs in production, from ESP32 boards to APIs and web apps.", "IA aplicada": "Applied AI", "Convierto la IA en herramientas concretas, en español y para Latinoamérica.": "I turn AI into practical tools, in Spanish and for Latin America.", "Mis": "My", "proyectos": "projects", "Lo que he construido por trabajo, por la maestría o por curiosidad: hardware, IA, integraciones y uno que otro juego.": "What I’ve built for work, for my master’s or out of curiosity: hardware, AI, integrations and the odd game.", "con qué construyo": "what I build with", "Los repositorios con enlace son públicos en GitHub; los demás son privados.": "Linked repositories are public on GitHub; the rest are private.", "¿Hablamos?": "Let’s talk!", "armemos algo real": "let’s build something real", "Si tienes un problema que la IA podría resolver, o quieres armar algo juntos, escríbeme por donde te quede más fácil. En todas partes soy": "If you have a problem AI could solve, or want to build something together, reach me wherever is easiest. Everywhere I’m", "rendon.co · @arendondiosa · hecho en Colombia": "rendon.co · @arendondiosa · made in Colombia", "Volver arriba": "Back to top", "Hardware e IoT": "Hardware & IoT", "Placas ESP32, radio LoRa y rastreo GPS de vehículos y camiones.": "ESP32 boards, LoRa radio and GPS tracking for vehicles and trucks.", "IA y visión": "AI & vision", "Detección de vehículos, voz a texto y el trabajo de la maestría en IA.": "Vehicle detection, speech to text and my AI master’s work.", "Integraciones": "Integrations", "Conectores para el software contable Siigo y bots de WhatsApp.": "Connectors for the Siigo accounting software and WhatsApp bots.", "Herramientas": "Tools", "Utilidades pequeñas que nacieron de una molestia propia.": "Small utilities born from my own annoyances.", "Tiendas, apps y prácticas con React, Next.js, Go y Rust.": "Stores, apps and practice projects with React, Next.js, Go and Rust.", "Juegos": "Games", "Prototipos de juegos para aprender motores y física, por puro gusto.": "Game prototypes to learn engines and physics, just for fun.", "Alejandro E. Rendon, inicio": "Alejandro E. Rendon, home", "Secciones": "Sections", "Abrir menú": "Open menu", "Cerrar menú": "Close menu", "Cambiar a tema oscuro": "Switch to dark theme", "Cambiar a tema claro": "Switch to light theme", "Retrato ilustrado de Alejandro E. Rendon": "Illustrated portrait of Alejandro E. Rendon", "Escríbeme": "Write me", "Mi camino": "My path", "Con qué construyo": "What I build with", "Proyecto anterior": "Previous project", "Proyecto siguiente": "Next project", "Redes": "Social", "Soy ingeniero de sistemas y computación, con maestría en computación de alto rendimiento e inteligencia artificial. Llevo más de cuatro años escribiendo software que corre en producción. Hoy dedico mi energía a convertir la IA en herramientas que resuelven un trabajo concreto, para negocios y equipos de Latinoamérica.": "I’m a systems and computer engineer with a master’s in high-performance computing and artificial intelligence. I’ve spent more than four years writing software that runs in production. Today I put my energy into turning AI into tools that solve a concrete job, for businesses and teams across Latin America.", "Alejandro E. Rendon · Ingeniero de software": "Alejandro E. Rendon · Software engineer"};
-let lang='es';try{lang=localStorage.getItem('rendon-lang')||(/^es/i.test(navigator.language||'es')?'es':'en')}catch(e){}
+// crawlers (Googlebot reports en-US) always get the Spanish page so the index matches lang="es" and the meta tags
+let lang='es';try{lang=localStorage.getItem('rendon-lang')||(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)||/^es/i.test(navigator.language||'es')?'es':'en')}catch(e){}
 const tr=t=>lang==='en'&&EN[t]||t;
 {const nm=document.querySelector('.name');nm.innerHTML=[...nm.textContent].map((c,i)=>`<span class="nl" aria-hidden="true" style="--i:${i};--lr:${i%2?9:-9}deg">${c}</span>`).join('');}
 const dots=(c,deep)=>{let o='';for(let i=0;i<100;i++){const x=5+(i%10)*10,y=5+Math.floor(i/10)*10;o+=`<circle cx="${x}" cy="${y}" r="${(0.4+3.4*(y/100)**1.6).toFixed(2)}"/>`}return `<g clip-path="url(#k${c})" fill="${deep}">${o}</g>`};
@@ -517,10 +530,13 @@ const RES=rtxt.textContent.trim();let chars=[];
 const splitR=t=>{rtxt.innerHTML=t.split(/\s+/).map(w=>`<span class="w">${[...w].map(ch=>`<span class="c">${ch}</span>`).join('')}</span>`).join(' ');chars=[...rtxt.querySelectorAll('.c')]};
 splitR(RES);
 let ticking=false;
+const PX=[['.portrait',-.18,.012],['.name',.25,0],['.hola',.32,0],['.s1',-.42,-.02],['.s2',-.3,.02],['.hnd',-.5,.015],['.ring',-.12,.05],['.foot p',.08,0]].map(([q,k,r])=>[document.querySelector(q),k,r]).filter(x=>x[0]);
 const onScroll=()=>{
   ticking=false;
   hdr.classList.toggle('stuck',scrollY>40);
   if(reduce)return;
+  /* parallax de la portada al bajar (se nota sobre todo en el celular) */
+  {const y=Math.min(scrollY,innerHeight);if(y<innerHeight){PX.forEach(([el,k,r])=>{el.style.translate=`0 ${(y*k).toFixed(1)}px`;el.style.rotate=r?`${(y*r).toFixed(2)}deg`:''})}}
   const vh=innerHeight,rr=reel?reel.getBoundingClientRect():{bottom:0,top:0};
   if(reel&&rr.bottom>0&&rr.top<vh){const off=(vh-rr.top)*.35;r1.style.transform=`translateX(${off-1800}px)`;r2.style.transform=`translateX(${-off-400}px)`}
   const tr=rtxt.getBoundingClientRect(),p=Math.min(1,Math.max(0,(vh*.85-tr.top)/(tr.height+vh*.45)));
@@ -586,6 +602,11 @@ const setL=l=>{lang=l;document.documentElement.lang=l;
   lb.textContent=l==='en'?'ES':'EN';lb.lang=l==='en'?'es':'en';lb.setAttribute('aria-label',l==='en'?'Cambiar a español':'Switch to English');
   try{localStorage.setItem('rendon-lang',l)}catch(e){};onScroll()};
 lb.addEventListener('click',()=>setL(lang==='en'?'es':'en'));
+/* enlaces internos sin # en la URL */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  const id=a.getAttribute('href').slice(1),t=id?document.getElementById(id):null;e.preventDefault();
+  if(t){t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});if(a.classList.contains('skip')){t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}}else scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search)});
 setL(lang);
 }
 </script>
