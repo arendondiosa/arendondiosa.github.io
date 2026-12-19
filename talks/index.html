@@ -173,6 +173,8 @@ kbd{display:inline-block;min-width:22px;padding:2px 6px;border:1.5px solid var(-
 .prose pre code{background:none;color:inherit;padding:0}
 .prose table{width:100%;border-collapse:collapse;font-size:16px}
 .prose th,.prose td{padding:10px 12px;border-bottom:2px solid var(--line);text-align:left}
+/* Video ampliado: ocupa todo lo que permita su proporcion (9:16 todo el alto, 16:9 todo el ancho), sin recortes ni bordes. */
+video:fullscreen,video:-webkit-full-screen{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;object-fit:contain!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#000!important;transform:none!important}
 .prose video{display:block;max-width:100%;margin:1.4em auto;border:2.5px solid var(--line);border-radius:20px;box-shadow:var(--sh-md);background:#000}
 .prose .galeria{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:14px;margin:1.4em 0;align-items:start}
 .prose .galeria figure{margin:0}
@@ -462,7 +464,7 @@ function buildRaw(s,i,total,talk){
   el.setAttribute('aria-roledescription','slide');el.setAttribute('aria-label',`${i+1} / ${total}`);
   const [w,h]=talk.size,sh=el.attachShadow({mode:'open'});
   /* fuera de la diapositiva actual no hay animaciones; al llegar, se reinician */
-  sh.innerHTML=`<style>${talk.css}\n:host{display:block}.page{position:relative;width:${w}px;height:${h}px;overflow:hidden}:host(:not(.on)) *{animation:none!important}</style><section class="page ${esc(s.page)}">${s.html}</section>`;
+  sh.innerHTML=`<style>${talk.css}\n:host{display:block}video:fullscreen,video:-webkit-full-screen{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;object-fit:contain!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#000!important;transform:none!important}.page{position:relative;width:${w}px;height:${h}px;overflow:hidden}:host(:not(.on)) *{animation:none!important}</style><section class="page ${esc(s.page)}">${s.html}</section>`;
   sh.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'});
   sh.querySelectorAll('img').forEach(im=>{im.loading='eager';im.decoding='async';im.draggable=false});
   return el;
