@@ -193,6 +193,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .no-anim .sl{transition:none!important}
 :root[data-theme=dark] .sl{--sl-bg:#141414;--sl-ink:#FBF8F3;--sl-acc:#FFE7A1}
 .sl-in{position:relative;z-index:1;width:100%}
+/* diapositivas en HTML (decks importados): su propio CSS vive aislado en un shadow root */
+.sl.raw{padding:0;display:block;background:none}
 .sl-in>*:first-child{margin-top:0}.sl-in>*:last-child{margin-bottom:0}
 .sl h1{margin:0 0 .3em;font:800 96px/.9 var(--display);letter-spacing:-.045em;text-transform:uppercase;text-wrap:balance}
 .sl h2{margin:0 0 .45em;font:800 76px/.95 var(--display);letter-spacing:-.04em;text-transform:uppercase;text-wrap:balance}
@@ -421,10 +423,18 @@ function parseTalk(src,slug,idx=0){
     date:pick(fm,'fecha','date')||'',event:pick(fm,'evento','event')||'',place:pick(fm,'lugar','place')||'',
     summary:pick(fm,'resumen','summary','descripcion','description')||'',
     lang:pick(fm,'idioma','lang')||'',draft:pick(fm,'borrador','draft')===true,
+    size:(String(pick(fm,'lienzo','canvas')||'').match(/^(\d+)\s*x\s*(\d+)$/)||[0,1280,720]).slice(1,3).map(Number),
+    styles:pick(fm,'estilos','styles')||'',fonts:pick(fm,'fuentes','fonts')||'',
     color:PASTEL[color]||(/^#[0-9a-f]{3,8}$/i.test(color||'')?color:PASTELS[idx%PASTELS.length]),
     articleHtml:article.trim()?marked.parse(article):''};
 }
 function parseSlide(src){
+  /* diapositiva escrita como <section> en HTML: se usa tal cual; <aside> son las notas */
+  if(/^<section[\s>]/i.test(src)){
+    const t=document.createElement('template');t.innerHTML=src;const sec=t.content.querySelector('section');
+    const notes=[...sec.querySelectorAll('aside')].map(a=>{a.remove();return a.innerHTML.trim()}).filter(Boolean).map(n=>`<p>${n}</p>`).join('');
+    return {raw:true,cls:[],page:sec.className,html:sec.innerHTML,notes};
+  }
   const cls=[];
   src=src.replace(/<!--\s*\.([\w\s.-]+?)\s*-->/g,(_,c)=>{cls.push(...c.split(/[\s.]+/).filter(Boolean));return ''});
   const nm=src.match(/^(?:Notas?|Notes?)\s*:\s*/mi);
@@ -432,11 +442,28 @@ function parseSlide(src){
   return {cls,html:marked.parse(src.trim()),notes:notes.trim()?marked.parse(notes.trim()):''};
 }
 async function getTalk(slug,idx){const r=await fetch(`${slug}.md`,{cache:'no-cache'});if(!r.ok)throw new Error(r.status);return parseTalk(await r.text(),slug,idx)}
+/* estilos y fuentes propios de una charla (solo se cargan al abrirla) */
+async function loadAssets(t){
+  if(t.fonts&&!document.querySelector(`link[data-f="${t.slug}"]`))document.head.insertAdjacentHTML('beforeend',`<link rel="stylesheet" data-f="${esc(t.slug)}" href="https://fonts.googleapis.com/css2?${[].concat(t.fonts).map(f=>'family='+esc(String(f).trim().replace(/ /g,'+'))).join('&')}&display=swap">`);
+  t.css='';if(t.styles){try{const r=await fetch(t.styles,{cache:'no-cache'});if(r.ok)t.css=await r.text()}catch(e){}}
+  return t;
+}
 async function getIndex(){const r=await fetch('charlas.json',{cache:'no-cache'});if(!r.ok)return [];const j=await r.json();return (Array.isArray(j)?j:j.charlas||[]).map(String)}
 const fmtDate=d=>{if(!d)return '';const x=new Date(String(d).length<=10?d+'T12:00:00':d);return isNaN(x)?String(d):x.toLocaleDateString(lang==='en'?'en-US':'es-CO',{year:'numeric',month:'long',day:'numeric'})};
 
 /* ---------- diapositivas ---------- */
-function buildSlide(s,i,total){
+function buildRaw(s,i,total,talk){
+  const el=document.createElement('section');el.className='sl raw';
+  el.setAttribute('aria-roledescription','slide');el.setAttribute('aria-label',`${i+1} / ${total}`);
+  const [w,h]=talk.size,sh=el.attachShadow({mode:'open'});
+  /* fuera de la diapositiva actual no hay animaciones; al llegar, se reinician */
+  sh.innerHTML=`<style>${talk.css}\n:host{display:block}.page{position:relative;width:${w}px;height:${h}px;overflow:hidden}:host(:not(.on)) *{animation:none!important}</style><section class="page ${esc(s.page)}">${s.html}</section>`;
+  sh.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'});
+  sh.querySelectorAll('img').forEach(im=>{im.loading='eager';im.decoding='async';im.draggable=false});
+  return el;
+}
+function buildSlide(s,i,total,talk){
+  if(s.raw)return buildRaw(s,i,total,talk);
   const el=document.createElement('section');
   el.className='sl '+s.cls.map(c=>'s-'+c).join(' ');
   el.setAttribute('aria-roledescription','slide');el.setAttribute('aria-label',`${i+1} / ${total}`);
@@ -457,21 +484,25 @@ function buildSlide(s,i,total){
   return el;
 }
 const fitters=new Set();
-const fitStage=st=>{const d=st.firstChild;if(!d)return;const s=Math.min(st.clientWidth/1280,st.clientHeight/720)||0;d.style.transform=`translate(${(st.clientWidth-1280*s)/2}px,${(st.clientHeight-720*s)/2}px) scale(${s})`};
+const fitStage=st=>{const d=st.firstChild;if(!d)return;const W=+d.dataset.w||1280,H=+d.dataset.h||720,s=Math.min(st.clientWidth/W,st.clientHeight/H)||0;d.style.transform=`translate(${(st.clientWidth-W*s)/2}px,${(st.clientHeight-H*s)/2}px) scale(${s})`};
 const ro=new ResizeObserver(es=>es.forEach(e=>fitStage(e.target)));
 function makeStage(talk,only){
   const st=document.createElement('div');st.className='stage';
   const deck=document.createElement('div');deck.className='deck';
+  const [W,H]=talk.size||[1280,720];deck.dataset.w=W;deck.dataset.h=H;deck.style.width=W+'px';deck.style.height=H+'px';
   const list=only==null?talk.slides.map((s,i)=>[s,i]):[[talk.slides[only],only]];
-  list.forEach(([s,i])=>deck.appendChild(buildSlide(s,i,talk.slides.length)));
+  list.forEach(([s,i])=>deck.appendChild(buildSlide(s,i,talk.slides.length,talk)));
   st.appendChild(deck);ro.observe(st);requestAnimationFrame(()=>fitStage(st));
   return st;
 }
+/* un clic sobre un video o un enlace no cambia de diapositiva */
+const onMedia=e=>e.composedPath().some(n=>n.tagName==='VIDEO'||n.tagName==='A'||n.tagName==='AUDIO');
 const stepsOf=sl=>sl?[...sl.querySelectorAll('.step')]:[];
 function paint(st,i,k,instant){
   const sls=[...st.querySelectorAll('.sl')];
   if(instant)st.classList.add('no-anim');
-  sls.forEach((sl,j)=>{sl.classList.toggle('on',j===i);sl.classList.toggle('past',j<i);sl.setAttribute('aria-hidden',j===i?'false':'true');
+  sls.forEach((sl,j)=>{if(j!==i&&sl.classList.contains('on'))(sl.shadowRoot||sl).querySelectorAll('video').forEach(v=>v.pause());
+    sl.classList.toggle('on',j===i);sl.classList.toggle('past',j<i);sl.setAttribute('aria-hidden',j===i?'false':'true');
     stepsOf(sl).forEach((x,n)=>x.classList.toggle('shown',j<i||(j===i&&n<k)))});
   if(instant)requestAnimationFrame(()=>requestAnimationFrame(()=>st.classList.remove('no-anim')));
 }
@@ -517,7 +548,7 @@ function present(){
   const N=TALK.slides.length;
   const box=document.createElement('div');box.className='show ui';box.setAttribute('role','dialog');box.setAttribute('aria-label',TALK.title);
   const st=makeStage(TALK);
-  box.innerHTML=`<button class="tap l" aria-label="${tr('Anterior')}" tabindex="-1"></button><button class="tap r" aria-label="${tr('Siguiente')}" tabindex="-1"></button><div class="prog"></div>
+  box.innerHTML=`<div class="prog"></div>
   <div class="sbar"><button data-a="prev" aria-label="${tr('Anterior')}">${I.prev}</button><span class="n" aria-live="polite"></span><button data-a="next" aria-label="${tr('Siguiente')}">${I.next}</button>
   <button data-a="grid" aria-label="${tr('Ver todas')}" title="O">${I.grid}</button><button data-a="pres" aria-label="${tr('Vista de presentador')}" title="S">${I.notes}</button><button data-a="full" aria-label="${tr('Pantalla completa')}" title="F">${I.full}</button><button data-a="help" aria-label="${tr('Atajos')}" title="?">${I.help}</button><button data-a="close" aria-label="${tr('Salir')}" title="Esc">${I.x}</button></div>`;
   box.insertBefore(st,box.firstChild);
@@ -531,7 +562,7 @@ function present(){
   box.addEventListener('mousemove',poke);
   const overview=()=>{let ov=$('.ov',box);if(ov){ov.remove();return}
     ov=document.createElement('div');ov.className='ov';
-    TALK.slides.forEach((s,j)=>{const b=document.createElement('button');b.innerHTML=`<span>${j+1}</span>`;const t=makeStage(TALK,j);paint(t,0,99,true);b.appendChild(t);b.onclick=()=>{go(j);ov.remove()};b.classList.toggle('cur',j===cur.i);ov.appendChild(b)});
+    TALK.slides.forEach((s,j)=>{const b=document.createElement('button');b.innerHTML=`<span>${j+1}</span>`;const t=makeStage(TALK,j);t.querySelectorAll('.sl').forEach(x=>x.shadowRoot?.querySelectorAll('video').forEach(v=>v.preload='none'));paint(t,0,99,true);b.appendChild(t);b.onclick=()=>{go(j);ov.remove()};b.classList.toggle('cur',j===cur.i);ov.appendChild(b)});
     box.appendChild(ov);ov.querySelector('.cur')?.focus()};
   const help=()=>{let h=$('.help',box);if(h){h.remove();return}
     h=document.createElement('div');h.className='help';h.innerHTML=`<div><b>${tr('Teclas')}</b><dl><dt><kbd>→</kbd> <kbd>␣</kbd> <kbd>PgDn</kbd></dt><dd>${tr('siguiente')}</dd><dt><kbd>←</kbd> <kbd>PgUp</kbd></dt><dd>${tr('anterior')}</dd><dt><kbd>F</kbd></dt><dd>${tr('pantalla completa')}</dd><dt><kbd>O</kbd></dt><dd>${tr('ver todas')}</dd><dt><kbd>S</kbd></dt><dd>${tr('vista de presentador')}</dd><dt><kbd>Esc</kbd></dt><dd>${tr('salir')}</dd><dt><kbd>?</kbd></dt><dd>${tr('esta ayuda')}</dd></dl></div>`;h.onclick=()=>h.remove();box.appendChild(h)};
@@ -540,7 +571,7 @@ function present(){
     history.replaceState(null,'',location.pathname+`?c=${SLUG}`);$('#present')?.focus()};
   const act={prev,next,grid:overview,pres:openPresenter,full,help,close};
   box.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){act[b.dataset.a]();poke();return}
-    if(e.target.closest('.tap.r'))next();else if(e.target.closest('.tap.l'))prev()});
+    if(onMedia(e)||e.target.closest('.ov,.help'))return;const r=box.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;if(x>.7)next();else if(x<.3)prev()});
   /* deslizar en el celular */
   let sx=null;box.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
   box.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50){dx<0?next():prev()}},{passive:true});
@@ -560,7 +591,7 @@ async function listPage(){
   document.title=`${tr('Charlas')} · Alejandro E. Rendon | rendon.co`;
   main.innerHTML=topBand(`<p class="hola">${tr('en el escenario')}</p><h1 class="big">${tr('Mis charlas')}</h1><p class="lead">${tr('Diapositivas, notas y los datos que más me sorprendieron de cada charla. Todas se pueden presentar desde aquí mismo.')}</p>`,'presentacion')+`<section class="list pad"><div class="wrap"><div class="cards" id="cards"></div></div></section>`;
   const slugs=await getIndex();
-  const talks=(await Promise.all(slugs.map((s,i)=>getTalk(s,i).catch(()=>null)))).filter(t=>t&&(DRAFTS||!t.draft));
+  const talks=(await Promise.all(slugs.map((s,i)=>getTalk(s,i).then(loadAssets).catch(()=>null)))).filter(t=>t&&(DRAFTS||!t.draft));
   talks.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   const cards=$('#cards');
   if(!talks.length){cards.outerHTML=`<div class="empty"><img src="../img/faces/idea.webp" alt="" width="660" height="660"><div><b>${tr('Pronto habrá charlas aquí')}</b><p>${tr('Estoy preparando las primeras. Mientras tanto, escríbeme si quieres que dé una charla en tu evento.')}</p></div></div>`;return}
@@ -574,7 +605,7 @@ async function listPage(){
 }
 
 async function talkPage(){
-  let t;try{const slugs=await getIndex();t=await getTalk(SLUG,Math.max(0,slugs.indexOf(SLUG)))}catch(e){
+  let t;try{const slugs=await getIndex();t=await loadAssets(await getTalk(SLUG,Math.max(0,slugs.indexOf(SLUG))))}catch(e){
     main.innerHTML=`<section class="err pad"><h1 class="tt">${tr('No encontré esta charla')}</h1><p class="lead" style="margin-inline:auto">${tr('Puede que el enlace esté mal o que la charla ya no esté publicada.')}</p><p style="margin-top:30px"><a class="btn" href="./">${I.back}${tr('Todas las charlas')}</a></p></section>`;return}
   TALK=t;const N=t.slides.length;
   document.title=`${t.title.replace(/\*/g,'')} · ${tr('Charlas')} | rendon.co`;
@@ -595,7 +626,7 @@ async function talkPage(){
   const startFull=()=>{const b=present();b?.requestFullscreen?.().catch(()=>{})};
   $('#present').onclick=startFull;$('#vfull').onclick=startFull;$('#pview').onclick=openPresenter;
   $('#vprev').onclick=prev;$('#vnext').onclick=next;
-  $('#frame').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=$('#frame').getBoundingClientRect();(e.clientX-r.left<r.width*.3)?prev():next()});
+  $('#frame').addEventListener('click',e=>{if(onMedia(e))return;const r=$('#frame').getBoundingClientRect();(e.clientX-r.left<r.width*.3)?prev():next()});
   if(!window.__kb){window.__kb=1;addEventListener('keydown',e=>{if(SHOW||!TALK||PRESENTER)return;const tag=document.activeElement?.tagName;
     if(['ArrowRight','ArrowLeft'].includes(e.key)&&tag!=='INPUT'){e.preventDefault();e.key==='ArrowRight'?next():prev()}
     else if(e.key==='f'||e.key==='F')startFull();else if(e.key==='s'||e.key==='S')openPresenter()})}
@@ -608,7 +639,7 @@ async function talkPage(){
 /* ---------- ventana de presentador ---------- */
 async function presenterPage(){
   $('#hdr').remove();$('#foot').remove();$('.skip').remove();
-  let t;try{t=await getTalk(SLUG,0)}catch(e){main.innerHTML=`<p class="err">${tr('No encontré esta charla')}</p>`;return}
+  let t;try{t=await loadAssets(await getTalk(SLUG,0))}catch(e){main.innerHTML=`<p class="err">${tr('No encontré esta charla')}</p>`;return}
   TALK=t;const N=t.slides.length;document.title=`${tr('Vista de presentador')} · ${t.title.replace(/\*/g,'')}`;
   main.innerHTML=`<div class="pv"><div class="ptop"><h1>${esc(t.title.replace(/\*/g,''))}</h1>
     <div class="clock"><small>${tr('Tiempo')}</small><span id="timer">00:00</span></div><button class="pbtn" id="treset">${I.reset}${tr('Reiniciar')}</button>

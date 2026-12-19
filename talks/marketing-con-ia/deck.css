@@ -1,0 +1,80 @@
+/* Estilos del deck "Marketing con IA sin ser experto" (lienzo 1920x1080).
+   Se cargan dentro de cada diapositiva (shadow root): :host = variables, .page = la diapositiva. */
+:host {
+  --papel: #F6F7F5; --tinta: #1B2026; --tinta-suave: #5A6470; --blanco: #FFFFFF;
+  --azul: #5F93BA; --azul-claro: #CCDCE9; --azul-fuerte: #1F4E73;
+  --malva: #C98BAA; --malva-claro: #EEDAE4; --malva-fuerte: #543A47;
+  --salvia: #7FAE8E; --salvia-claro: #D6E5DB; --salvia-fuerte: #35493C;
+  --lavanda: #9790C8; --lavanda-claro: #DEDBED; --lavanda-fuerte: #3F3C54;
+  --arena: #D2AE62; --arena-claro: #F1E5CD; --arena-fuerte: #584929;
+  --petroleo: #5E9EA0; --petroleo-claro: #CBE0E1; --petroleo-fuerte: #274243;
+  --coral: #E0907E; --coral-claro: #F5DBD6; --coral-fuerte: #5E3C35;
+  --mantequilla: #FFE08A; --durazno: #FFC9AE;
+  --sombra: 6px 6px 0 #1B2026;
+}
+.page { font-family: 'Plus Jakarta Sans', Arial, sans-serif; color: var(--tinta); padding: 128px; box-sizing: border-box; display: flex; flex-direction: column; }
+
+.amb-azul { background: var(--azul); }
+.amb-azul-claro { background: var(--azul-claro); }
+.amb-malva { background: var(--malva); }
+.amb-malva-claro { background: var(--malva-claro); }
+.amb-salvia-claro { background: var(--salvia-claro); }
+.amb-lavanda-claro { background: var(--lavanda-claro); }
+.amb-arena-claro { background: var(--arena-claro); }
+.amb-petroleo-claro { background: var(--petroleo-claro); }
+.amb-coral { background: var(--coral); }
+.amb-coral-claro { background: var(--coral-claro); }
+.amb-papel { background-color: #F6F7F5; background-image: repeating-linear-gradient(45deg, rgba(27,32,38,0) 0px 9px, rgba(27,32,38,0.07) 9px 11px); }
+.amb-tinta { background-color: #1B2026; color: #EEF1F3; background-image: repeating-linear-gradient(45deg, rgba(238,241,243,0) 0px 9px, rgba(238,241,243,0.05) 9px 11px); }
+.trama { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+.hook { font-family: 'Bricolage Grotesque', Georgia, sans-serif; font-weight: 800; font-size: 128px; line-height: 1.04; letter-spacing: -0.02em; margin: 0; }
+.hook-blanco { color: #FFFFFF; text-shadow: -4px -4px 0 #1B2026, 0 -4px 0 #1B2026, 4px -4px 0 #1B2026, -4px 0 0 #1B2026, 4px 0 0 #1B2026, -4px 4px 0 #1B2026, 0 4px 0 #1B2026, 4px 4px 0 #1B2026; }
+.hook.hook-blanco { font-size: 112px; }
+.titulo { font-family: 'Bricolage Grotesque', Georgia, sans-serif; font-weight: 800; font-size: 88px; line-height: 1.04; letter-spacing: -0.015em; margin: 28px 0 0 0; }
+.cuerpo { font-size: 44px; line-height: 1.36; font-weight: 500; margin: 0; }
+.statement { font-family: 'Bricolage Grotesque', Georgia, sans-serif; font-weight: 800; font-size: 60px; line-height: 1.12; margin: 0; }
+.remate { font-family: 'Bricolage Grotesque', Georgia, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.2; margin: 0; }
+.firma { font-size: 32px; line-height: 1.25; font-weight: 700; margin: 0; }
+.mark { background: var(--mantequilla); color: var(--tinta); padding: 0 10px; border-radius: 12px; }
+.hl { color: var(--mantequilla); }
+.spacer { flex: 1; }
+.suave { color: var(--tinta-suave); }
+
+.pill { align-self: flex-start; background: var(--mantequilla); color: var(--tinta); border: 3px solid var(--tinta); border-radius: 9999px; box-shadow: var(--sombra); padding: 12px 28px; font-size: 28px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin: 0; }
+.pill-papel { background: var(--papel); }
+
+.card { background: var(--papel); border: 3px solid var(--tinta); border-radius: 32px; box-shadow: var(--sombra); padding: 36px 40px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; }
+.card .card-title { font-family: 'Bricolage Grotesque', Georgia, sans-serif; font-weight: 800; font-size: 40px; line-height: 1.1; margin: 0; }
+.card .card-text { font-size: 30px; line-height: 1.36; font-weight: 500; margin: 0; }
+.card .card-tag { font-size: 24px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin: 0; }
+.card-blanca { background: #FFFFFF; }
+.card-mant { background: var(--mantequilla); }
+.row { display: flex; flex-direction: row; gap: 32px; align-items: stretch; }
+.row .card { flex: 1; }
+.col2 { display: flex; flex-direction: column; gap: 28px; }
+.n { width: 72px; height: 72px; border-radius: 9999px; background: var(--mantequilla); border: 3px solid var(--tinta); font-family: 'Bricolage Grotesque', Georgia, sans-serif; font-weight: 800; font-size: 40px; line-height: 66px; text-align: center; margin: 0; color: var(--tinta); }
+
+.chips { display: flex; flex-direction: row; flex-wrap: wrap; gap: 28px; margin-top: 64px; width: 1300px; }
+.chip { background: var(--papel); border: 3px solid var(--tinta); border-radius: 9999px; box-shadow: var(--sombra); padding: 20px 40px; font-size: 40px; font-weight: 700; margin: 0; }
+.chip-m { background: var(--mantequilla); } .chip-a { background: var(--azul-claro); } .chip-d { background: var(--durazno); } .chip-s { background: var(--salvia-claro); } .chip-l { background: #DEDBED; }
+
+.ph { border: 4px dashed var(--tinta); border-radius: 22px; background: rgba(255,255,255,0.55); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box; gap: 8px; }
+.ph .ph-t { font-family: 'Bricolage Grotesque', Georgia, sans-serif; font-weight: 800; font-size: 40px; line-height: 1.1; margin: 0; }
+.ph .ph-s { font-size: 28px; font-weight: 500; line-height: 1.3; margin: 0; }
+
+.chat { background: var(--papel); border-radius: 22px; box-shadow: 0 18px 28px rgba(27,32,38,0.18); overflow: hidden; display: flex; flex-direction: column; }
+.chat .chat-head { background: var(--lavanda-claro); padding: 18px 32px; font-size: 28px; font-weight: 800; color: var(--lavanda-fuerte); margin: 0; }
+.chat .chat-body { padding: 32px; display: flex; flex-direction: column; gap: 24px; }
+.chat .bub { background: var(--mantequilla); border: 3px solid var(--tinta); border-radius: 28px; box-shadow: var(--sombra); padding: 24px 32px; font-size: 32px; line-height: 1.34; font-weight: 700; margin: 0; align-self: flex-end; width: 900px; box-sizing: border-box; }
+.chat .ia { font-size: 30px; line-height: 1.4; font-weight: 500; margin: 0; }
+
+.sticker { position: absolute; animation: golpe 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+@keyframes entra { from { opacity: 0; transform: translateY(28px); } }
+@keyframes golpe { from { transform: rotate(-6deg) scale(0.5); } }
+.rise { animation: entra 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.d1 { animation-delay: 0.12s; } .d2 { animation-delay: 0.24s; } .d3 { animation-delay: 0.36s; } .d4 { animation-delay: 0.48s; }
+.foto { display: block; border: 3px solid var(--tinta); border-radius: 22px; box-shadow: var(--sombra); object-fit: cover; background: #fff; }
+.col { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.col .pill { align-self: center; font-size: 24px; padding: 8px 22px; }
+.col .pill { white-space: nowrap; }
