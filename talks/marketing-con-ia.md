@@ -486,25 +486,6 @@ Todo esto lo sigo publicando en [RealAI Lab](https://real-ai.dev): tutoriales co
 
 ---
 
-<section id="realai-lab" class="amb-azul-claro">
-<p class="pill rise">Un proyecto mío</p>
-<h2 class="titulo rise d1" style="width:900px;color:var(--azul-fuerte)">RealAI Lab: la IA se aprende verificando</h2>
-<p class="cuerpo rise d2" style="width:860px;margin-top:28px;font-size:40px">Tutoriales cortos de IA, como los de hoy, para que los repitas en tu negocio.</p>
-<div class="col2 rise d3" style="margin-top:36px;width:860px;gap:18px">
-<p class="chip chip-m" style="align-self:flex-start;font-size:30px;padding:10px 28px">Los pasos, uno por uno</p>
-<p class="chip" style="align-self:flex-start;font-size:30px;padding:10px 28px">El prompt para copiar</p>
-<p class="chip chip-d" style="align-self:flex-start;font-size:30px;padding:10px 28px">El límite del plan gratis y la fuente</p>
-</div>
-<div class="spacer"></div>
-<p class="remate rise d4" style="width:900px">real-ai.dev · en Instagram <span class="mark">@real.ai.lab</span></p>
-<img class="foto rise d2" src="marketing-con-ia/media/realai-lab.webp" alt="Página de inicio de RealAI Lab" style="position:absolute;left:1060px;top:150px;width:740px;height:463px;transform:rotate(1.5deg)">
-<img class="foto rise d3" src="marketing-con-ia/media/realai-lab-muro.webp" alt="El muro de tutoriales de RealAI Lab" style="position:absolute;left:1010px;top:560px;width:640px;height:400px;transform:rotate(-2deg)">
-<div class="sticker d4" style="left:1640px;top:740px;width:220px;height:220px"><img src="marketing-con-ia/media/96309fc3.webp" alt="Avatar de Alejandro guiñando el ojo" style="width:220px;height:220px;object-fit:contain"></div>
-<aside>Cuenta en 30 a 45 segundos que todo lo de hoy lo publicas en RealAI Lab: tutoriales cortos con los pasos, el prompt para copiar, el límite del plan gratis y la fuente. Invítalos a entrar a real-ai.dev o a seguir @real.ai.lab en Instagram para repetir los ejemplos en su negocio. Luego pasa a las preguntas.</aside>
-</section>
-
----
-
 <section id="cierre" class="amb-azul">
 <svg class="trama" data-alt="decorative" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="tc0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="0.80" fill="#4F82AA"/></pattern><pattern id="tc1" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.42" fill="#4F82AA"/></pattern><pattern id="tc2" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2.04" fill="#4F82AA"/></pattern><pattern id="tc3" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2.66" fill="#4F82AA"/></pattern><pattern id="tc4" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="3.28" fill="#4F82AA"/></pattern><pattern id="tc5" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="3.90" fill="#4F82AA"/></pattern><pattern id="tc6" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="4.52" fill="#4F82AA"/></pattern><pattern id="tc7" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="5.14" fill="#4F82AA"/></pattern></defs><rect x="0" y="380" width="1920" height="88" fill="url(#tc0)"/><rect x="0" y="468" width="1920" height="88" fill="url(#tc1)"/><rect x="0" y="555" width="1920" height="88" fill="url(#tc2)"/><rect x="0" y="642" width="1920" height="88" fill="url(#tc3)"/><rect x="0" y="730" width="1920" height="88" fill="url(#tc4)"/><rect x="0" y="818" width="1920" height="88" fill="url(#tc5)"/><rect x="0" y="905" width="1920" height="88" fill="url(#tc6)"/><rect x="0" y="992" width="1920" height="88" fill="url(#tc7)"/></svg>
 <p class="pill rise">Gracias</p>
