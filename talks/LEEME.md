@@ -60,6 +60,22 @@ Se ponen con un comentario dentro de la diapositiva, y se pueden combinar: `<!--
 
 Una imagen junto a texto se acomoda sola a la derecha. Las imágenes de cada charla pueden ir en `talks/img/`.
 
+## Decks hechos en HTML
+
+Si la charla ya existe como deck en HTML (por ejemplo, exportado de un artifact), no hay que pasarla a markdown:
+cada diapositiva puede ser un `<section class="...">…</section>` tal cual, separadas por `---`.
+El `<aside>` de cada sección son sus notas. En el front matter:
+
+```yaml
+lienzo: 1920x1080                    # tamaño original del deck
+estilos: mi-charla/deck.css          # su CSS; usa :host para las variables y .page para la diapositiva
+fuentes: Plus Jakarta Sans:wght@500;700;800   # familias extra de Google Fonts
+```
+
+Cada diapositiva se dibuja aislada (shadow DOM), así que su CSS no choca con el del sitio, y sus
+animaciones se repiten al llegar a ella. Imágenes y videos van en `talks/mi-charla/media/`.
+Ejemplo: `marketing-con-ia.md`.
+
 ## Presentar
 
 Botón **Presentar** (o tecla `F`) abre la pantalla completa.
