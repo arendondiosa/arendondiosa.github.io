@@ -109,21 +109,6 @@ Todo esto lo sigo publicando en [RealAI Lab](https://real-ai.dev): tutoriales co
 
 ---
 
-<section id="cartago" class="amb-coral-claro">
-<div class="row rise d1" style="gap:90px;align-items:flex-start;justify-content:center;width:1664px">
-<div style="display:flex;flex-direction:column;gap:28px;width:1000px;align-items:flex-start">
-<p class="pill">Un dato curioso</p>
-<h2 class="titulo" style="width:1000px;color:var(--coral-fuerte)">Primera vez en Cartago luego de 22 años</h2>
-<p class="cuerpo" style="width:960px">Antes de empezar, una pequeña historia.</p>
-</div>
-<div class="col"><p class="pill">Cartago, 2026</p><video class="foto" src="marketing-con-ia/media/578e941d.mp4" poster="marketing-con-ia/media/578e941d-poster.webp" controls playsinline preload="metadata" style="width:390px;height:693px"></video></div>
-</div>
-<div class="sticker d3" style="left:560px;top:690px;width:230px;height:230px"><img src="marketing-con-ia/media/cb170c79.webp" alt="Avatar de Alejandro, amable" style="width:230px;height:230px;object-fit:contain"></div>
-<aside>Abre con algo personal y curioso: es la primera vez que vienes a Cartago en 22 años. Dale play al video (13 s) y cuenta en una frase lo que significa estar aquí. Luego pasa al tema. ~30 s.</aside>
-</section>
-
----
-
 <section id="origen" class="amb-tinta">
 <p class="pill pill-papel rise">Por qué esta charla</p>
 <h2 class="hook rise d1" style="width:1350px;margin-top:48px;color:#F6F7F5">La IA llegó para <span class="hl">quedarse</span>.</h2>
